@@ -814,6 +814,7 @@ microrlr_t microrl_init(microrl_t* mrl, microrl_output_fn out_fn, microrl_exec_f
     microrl_set_prompt(mrl, MICRORL_CFG_PROMPT_STRING);
 
 #if MICRORL_CFG_PROMPT_ON_INIT
+    mrl->out_fn(mrl, MICRORL_CFG_END_LINE);
     prv_terminal_print_prompt(mrl);
 #endif /* MICRORL_CFG_PROMPT_ON_INIT */
 
