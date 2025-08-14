@@ -814,6 +814,7 @@ microrlr_t microrl_init(microrl_t* mrl, microrl_output_fn out_fn, microrl_exec_f
     microrl_set_prompt(mrl, MICRORL_CFG_PROMPT_STRING);
 
 #if MICRORL_CFG_PROMPT_ON_INIT
+    mrl->out_fn(mrl, MICRORL_CFG_END_LINE);
     prv_terminal_print_prompt(mrl);
 #endif /* MICRORL_CFG_PROMPT_ON_INIT */
 
@@ -1051,6 +1052,9 @@ static microrlr_t prv_control_char_process(microrl_t* mrl, char ch) {
                 return microrlERRPAR;
             }
             mrl->sigint_fn(mrl);
+            prv_terminal_newline(mrl);
+            prv_terminal_print_prompt(mrl);
+            prv_terminal_print_line(mrl, 0, 0);
 #endif /* MICRORL_CFG_USE_CTRL_C */
             break;
         }
