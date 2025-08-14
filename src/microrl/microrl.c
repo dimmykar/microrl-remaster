@@ -1052,6 +1052,9 @@ static microrlr_t prv_control_char_process(microrl_t* mrl, char ch) {
                 return microrlERRPAR;
             }
             mrl->sigint_fn(mrl);
+            prv_terminal_newline(mrl);
+            prv_terminal_print_prompt(mrl);
+            prv_terminal_print_line(mrl, 0, 0);
 #endif /* MICRORL_CFG_USE_CTRL_C */
             break;
         }
